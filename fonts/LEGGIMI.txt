@@ -1,0 +1,11 @@
+CARTELLA FONT LOCALI (./fonts/)
+================================
+
+Inserisci qui i tuoi file font (.woff2, .woff, .otf, .ttf).
+Il file style.css e' gia' configurato per caricare automaticamente:
+  - ABCAreal-Regular.woff2 / .woff / .otf / .ttf (peso 400)
+  - ABCAreal-Medium.woff2  / .woff / .otf / .ttf (peso 500)
+  - ABCAreal-Bold.woff2    / .woff / .otf / .ttf (peso 700)
+
+Puoi anche caricare un altro font direttamente dall'interfaccia
+tramite il pulsante "+ LOAD FONT" nella sezione Typography.

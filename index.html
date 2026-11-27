@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type-Wand-Bild 「0.0.1」 — Karl Gerstner Lenticular Typography Tool</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="flex flex-col md:flex-row w-full h-[100dvh] overflow-hidden select-none bg-white text-black">
+
+  <!-- ===================================================================== -->
+  <!-- LEFT COLUMN: TOP HATCHING · 4 COLLAPSIBLE SECTIONS · EXPORT · ZENITH  -->
+  <!-- ===================================================================== -->
+  <aside id="leftPanel" class="relative w-full md:w-[360px] lg:w-[410px] h-[48dvh] md:h-full flex-shrink-0 bg-white border-b md:border-b-0 md:border-r border-black flex flex-col overflow-hidden md:overflow-visible z-20">
+
+    <!-- Top Signature Vertical Tick Hatching Strip -->
+    <div class="tick-band h-[20pt] flex-shrink-0 border-b-[4px] border-black"></div>
+
+    <!-- Scrollable Header + Collapsible Settings Sections + Export Row -->
+    <div id="inspectorScroll" class="flex-1 min-h-0 overflow-y-auto bg-white flex flex-col">
+
+      <!-- Header Bar (Title 24pt/24pt ABC Areal Bold + 12pt/12pt Description) -->
+      <div class="px-2.5 pt-2.5 pb-0 flex-shrink-0 bg-white">
+        <h1 class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black m-0">Type-Wand-Bild 「0.0.1」</h1>
+        <p class="font-ui-bold text-[12pt] leading-[12pt] text-left text-black mt-[12pt] mb-[calc(24pt+2px)]">
+          ‹Type-Wand-Bild› is a tool designed around Karl Gerstner’s installation Raum-Wand-Bild.<br />The goal of this experimentation is to merge typography with the structure originally conceived by Karl Gerstner, exploring the interaction between glyphs, surface, and perspective.
+        </p>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 01 · FOLDS AND PERSPECTIVE (COLLAPSIBLE)                -->
+      <!-- =============================================================== -->
+      <section class="collapsible-section border-t-[4px] border-black bg-white">
+        <div class="collapsible-header flex items-stretch justify-between cursor-pointer select-none">
+          <div class="relative z-10 flex items-start gap-2 px-2.5 py-2 flex-1 min-w-0">
+            <span class="collapsible-arrow font-ui-bold text-[20pt] leading-[24pt] inline-block transition-transform duration-150">↘</span>
+            <span class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black">
+              Folds and<br/>Perspective
+            </span>
+          </div>
+        </div>
+
+        <div class="collapsible-body hidden px-2.5 py-3 border-t border-black bg-white space-y-3">
+          <!-- Fold Direction Selector -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-ui-bold text-[12pt] leading-[12pt]">Fold Direction</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnFoldDirVertical" type="button"
+                class="ui-btn-flat is-active py-1.5 px-2 text-[12pt] leading-[12pt] uppercase text-center">
+                ‖ VERTICAL
+              </button>
+              <button id="btnFoldDirHorizontal" type="button"
+                class="ui-btn-flat py-1.5 px-2 text-[12pt] leading-[12pt] uppercase text-center">
+                = HORIZONTAL
+              </button>
+            </div>
+          </div>
+
+          <!-- Perspective Slider (A <-> C) -->
+          <div class="space-y-1.5 pt-2 border-t border-black">
+            <div class="flex items-center justify-between gap-1">
+              <label id="lblPerspective" for="rngPerspective" class="font-ui-bold text-[12pt] leading-[12pt]">View Position (A ↔ C)</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numPerspective" type="number" step="0.5" value="0"
+                  class="ui-val-box" />
+                <select id="unitPerspective" class="ui-unit-box">
+                  <option value="deg" selected>°</option>
+                  <option value="pct">%</option>
+                  <option value="mm">mm</option>
+                  <option value="px">px</option>
+                </select>
+              </div>
+            </div>
+            <input id="rngPerspective" type="range" min="-100" max="100" step="0.2" value="0" />
+          </div>
+
+          <!-- Accordion Unfold Slider -->
+          <div class="space-y-1.5 pt-2 border-t border-black">
+            <div class="flex items-center justify-between gap-1">
+              <label for="rngUnfold" class="font-ui-bold text-[12pt] leading-[12pt]">Accordion Unfold</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numUnfold" type="number" step="1" min="0" max="100" value="0"
+                  class="ui-val-box" />
+                <select id="unitUnfold" class="ui-unit-box">
+                  <option value="pct" selected>%</option>
+                  <option value="deg">°</option>
+                  <option value="dec">dec</option>
+                </select>
+              </div>
+            </div>
+            <input id="rngUnfold" type="range" min="0" max="100" step="0.5" value="0" />
+          </div>
+
+          <!-- View & Fold Toggles (Brutalist Flat Rectangular Buttons) -->
+          <div class="pt-2 border-t border-black grid grid-cols-2 gap-1.5">
+            <button id="btnToggleFolds" type="button"
+              class="ui-btn-flat px-2 py-1.5 text-[12pt] leading-[12pt] uppercase flex items-center justify-between">
+              <span>FOLDS</span>
+              <span id="lblToggleFolds" class="font-ui-bold text-[12pt] leading-[12pt]">OFF</span>
+            </button>
+
+            <button id="btnToggleLock" type="button"
+              class="ui-btn-flat px-2 py-1.5 text-[12pt] leading-[12pt] uppercase flex items-center justify-between">
+              <span>LOCK</span>
+              <span id="lblToggleLock" class="font-ui-bold text-[12pt] leading-[12pt]">OFF</span>
+            </button>
+
+            <button id="btnToggleFitCanvas" type="button"
+              class="ui-btn-flat is-active px-2 py-1.5 text-[12pt] leading-[12pt] uppercase flex items-center justify-between">
+              <span>FIT</span>
+              <span id="lblToggleFitCanvas" class="font-ui-bold text-[12pt] leading-[12pt]">ON</span>
+            </button>
+
+            <button id="btnToggleExportFolds" type="button"
+              class="ui-btn-flat px-2 py-1.5 text-[12pt] leading-[12pt] uppercase flex items-center justify-between">
+              <span>EXP FOLDS</span>
+              <span id="lblToggleExportFolds" class="font-ui-bold text-[12pt] leading-[12pt]">OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Vertical-Tick Hatching Band between sections -->
+        <div class="tick-band h-[20pt]"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 02 · GRID CONTROL (COLLAPSIBLE)                         -->
+      <!-- =============================================================== -->
+      <section class="collapsible-section border-t-[4px] border-black bg-white">
+        <div class="collapsible-header flex items-stretch justify-between cursor-pointer select-none">
+          <div class="relative z-10 flex items-start gap-2 px-2.5 py-2 flex-1 min-w-0">
+            <span class="collapsible-arrow font-ui-bold text-[20pt] leading-[24pt] inline-block transition-transform duration-150">↘</span>
+            <span class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black">
+              Grid Control
+            </span>
+          </div>
+        </div>
+
+        <div class="collapsible-body hidden px-2.5 py-3 border-t border-black bg-white space-y-3">
+          <!-- Column / Row Frequency -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <label id="lblColCount" for="rngColCount" class="font-ui-bold text-[12pt] leading-[12pt]">Column Frequency</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numColCount" type="number" step="1" min="2" value="8"
+                  class="ui-val-box" />
+                <span id="unitColCount" class="ui-unit-box">col</span>
+              </div>
+            </div>
+            <input id="rngColCount" type="range" min="3" max="48" step="1" value="8" />
+          </div>
+
+          <!-- Ratio Presets -->
+          <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-black">
+            <span class="font-ui-bold text-[12pt] leading-[12pt]">Module Ratio</span>
+            <div class="flex items-center gap-1">
+              <button id="btnRatio1to1" type="button" class="ui-btn-flat px-2 py-1 text-[12pt] leading-[12pt] font-ui-bold">1:1</button>
+              <button id="btnRatioGolden" type="button" class="ui-btn-flat px-2 py-1 text-[12pt] leading-[12pt] font-ui-bold">φ 1.618</button>
+            </div>
+          </div>
+
+          <!-- Progressive Ratio -->
+          <div class="space-y-1.5 pt-2 border-t border-black">
+            <div class="flex items-center justify-between gap-1">
+              <label for="rngRatio" class="font-ui-bold text-[12pt] leading-[12pt]">Progressive Ratio</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numRatio" type="number" step="0.01" value="1.000"
+                  class="ui-val-box" />
+                <select id="unitRatio" class="ui-unit-box">
+                  <option value="dec" selected>dec</option>
+                  <option value="pct">%</option>
+                </select>
+              </div>
+            </div>
+            <input id="rngRatio" type="range" min="1.000" max="2.500" step="0.002" value="1.000" />
+          </div>
+
+          <!-- Cycle Length K & Cycle Pattern -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-2 border-t border-black">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label for="rngCycleK" class="font-ui-bold text-[12pt] leading-[12pt]">Cycle (K)</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numCycleK" type="number" min="1" max="16" value="4"
+                    class="ui-val-box" />
+                  <select id="unitCycleK" class="ui-unit-box">
+                    <option value="step" selected>st</option>
+                    <option value="col">col</option>
+                  </select>
+                </div>
+              </div>
+              <input id="rngCycleK" type="range" min="1" max="12" step="1" value="4" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="selCyclePattern" class="block font-ui-bold text-[12pt] leading-[12pt]">Cycle Pattern</label>
+              <select id="selCyclePattern" class="w-full px-1.5 py-1 text-[12pt] leading-[12pt] font-ui-bold border border-black bg-white">
+                <option value="progressive" selected>Progressive</option>
+                <option value="reverse">Reverse</option>
+                <option value="mirrored">Mirrored</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cross-Fold Stretch -->
+          <div class="space-y-1.5 pt-2 border-t border-black">
+            <div class="flex items-center justify-between gap-1">
+              <label id="lblStretchCross" for="rngStretchY" class="font-ui-bold text-[12pt] leading-[12pt]">Vertical Stretch</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numStretchY" type="number" step="1" value="100"
+                  class="ui-val-box" />
+                <select id="unitStretchY" class="ui-unit-box">
+                  <option value="pct" selected>%</option>
+                  <option value="mult">×</option>
+                </select>
+              </div>
+            </div>
+            <input id="rngStretchY" type="range" min="40" max="220" step="1" value="100" />
+          </div>
+        </div>
+
+        <div class="tick-band h-[20pt]"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 03 · TYPOGRAPHY (COLLAPSIBLE)                           -->
+      <!-- =============================================================== -->
+      <section class="collapsible-section border-t-[4px] border-black bg-white">
+        <div class="collapsible-header flex items-stretch justify-between cursor-pointer select-none">
+          <div class="relative z-10 flex items-start gap-2 px-2.5 py-2 flex-1 min-w-0">
+            <span class="collapsible-arrow font-ui-bold text-[20pt] leading-[24pt] inline-block transition-transform duration-150">↘</span>
+            <span class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black">
+              Typography
+            </span>
+          </div>
+        </div>
+
+        <div class="collapsible-body hidden px-2.5 py-3 border-t border-black bg-white space-y-3">
+          <!-- Custom Font Loader -->
+          <div class="flex items-center justify-between gap-2">
+            <span id="fontLoadedBadge" class="font-ui-bold text-[12pt] leading-[12pt] text-[#4a4a4a] truncate">Inter</span>
+            <label for="fontFileInput" class="ui-btn-flat px-2 py-1 text-[12pt] leading-[12pt] uppercase cursor-pointer">
+              + LOAD FONT
+              <input id="fontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Text Content -->
+          <div class="space-y-1">
+            <label for="txtInput" class="block font-ui-bold text-[12pt] leading-[12pt]">Continuous Text</label>
+            <textarea id="txtInput" rows="3" spellcheck="false"
+              class="w-full px-2 py-1.5 text-[12pt] leading-[14pt] font-ui-bold border border-black bg-white focus:outline-none resize-none">DAS RAUM
+WAND BILD
+1957–1959</textarea>
+          </div>
+
+          <!-- Font Family & Orientation -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="space-y-1">
+              <label for="selFontFamily" class="block font-ui-bold text-[12pt] leading-[12pt]">Typeface</label>
+              <select id="selFontFamily" class="w-full px-1.5 py-1 text-[12pt] leading-[12pt] font-ui-bold border border-black bg-white">
+                <option value="Inter" selected>Inter Bold</option>
+                <option value="Space Grotesk">Space Grotesk</option>
+                <option value="IBM Plex Mono">IBM Plex Mono</option>
+                <option value="Helvetica Neue, Helvetica, Arial">Helvetica</option>
+                <option value="Georgia, serif">Georgia</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="selOrientation" class="block font-ui-bold text-[12pt] leading-[12pt]">Orientation</label>
+              <select id="selOrientation" class="w-full px-1.5 py-1 text-[12pt] leading-[12pt] font-ui-bold border border-black bg-white">
+                <option value="horizontal" selected>Horizontal (→)</option>
+                <option value="vertical-stack">Stacked (↓)</option>
+                <option value="vertical-rotated">Rotated 90°</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Font Size (Free Numeric Input Box, No Upper Limit) -->
+          <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-black">
+            <label for="numFontSize" class="font-ui-bold text-[12pt] leading-[12pt]">Font Size</label>
+            <div class="flex items-center gap-0.5">
+              <input id="numFontSize" type="number" min="1" step="1" value="128"
+                class="ui-val-box" />
+              <select id="unitFontSize" class="ui-unit-box">
+                <option value="px" selected>px</option>
+                <option value="pt">pt</option>
+                <option value="mm">mm</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Font Weight -->
+          <div class="space-y-1.5 pt-2 border-t border-black">
+            <div class="flex items-center justify-between gap-1">
+              <label for="rngFontWeight" class="font-ui-bold text-[12pt] leading-[12pt]">Font Weight</label>
+              <div class="flex items-center gap-0.5">
+                <input id="numFontWeight" type="number" step="100" min="100" max="900" value="800"
+                  class="ui-val-box" />
+                <span class="ui-unit-box">w</span>
+              </div>
+            </div>
+            <input id="rngFontWeight" type="range" min="100" max="900" step="100" value="800" />
+          </div>
+
+          <!-- Tracking & Leading -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-2 border-t border-black">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="rngTracking" class="font-ui-bold text-[12pt] leading-[12pt]">Tracking</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numTracking" type="number" step="0.5" value="2"
+                    class="ui-val-box" />
+                  <select id="unitTracking" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="pt">pt</option>
+                    <option value="pct">%</option>
+                    <option value="mm">mm</option>
+                  </select>
+                </div>
+              </div>
+              <input id="rngTracking" type="range" min="-25" max="60" step="0.5" value="2" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="rngLeading" class="font-ui-bold text-[12pt] leading-[12pt]">Leading</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numLeading" type="number" step="0.02" value="0.92"
+                    class="ui-val-box" />
+                  <select id="unitLeading" class="ui-unit-box">
+                    <option value="mult" selected>×</option>
+                    <option value="pct">%</option>
+                    <option value="px">px</option>
+                    <option value="pt">pt</option>
+                    <option value="mm">mm</option>
+                  </select>
+                </div>
+              </div>
+              <input id="rngLeading" type="range" min="0.65" max="2.00" step="0.01" value="0.92" />
+            </div>
+          </div>
+
+          <!-- Text Offset X & Y -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-2 border-t border-black">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="rngOffsetX" class="font-ui-bold text-[12pt] leading-[12pt]">Offset X</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numOffsetX" type="number" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitOffsetX" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+              <input id="rngOffsetX" type="range" min="-200" max="200" step="1" value="0" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="rngOffsetY" class="font-ui-bold text-[12pt] leading-[12pt]">Offset Y</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numOffsetY" type="number" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitOffsetY" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+              <input id="rngOffsetY" type="range" min="-200" max="200" step="1" value="0" />
+            </div>
+          </div>
+
+          <!-- Ink & Paper Colors -->
+          <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-black">
+            <label class="flex items-center gap-1.5 font-ui-bold text-[12pt] leading-[12pt] cursor-pointer">
+              <input id="colInk" type="color" value="#111111" class="w-5 h-5 p-0 border border-black cursor-pointer bg-transparent" />
+              <span>Ink</span>
+            </label>
+            <label class="flex items-center gap-1.5 font-ui-bold text-[12pt] leading-[12pt] cursor-pointer">
+              <input id="colPaper" type="color" value="#ffffff" class="w-5 h-5 p-0 border border-black cursor-pointer bg-transparent" />
+              <span>Paper</span>
+            </label>
+            <button id="btnSwapColors" type="button" class="ui-btn-flat px-2 py-1 text-[12pt] leading-[12pt] uppercase">
+              ⇄ INVERT
+            </button>
+          </div>
+        </div>
+
+        <div class="tick-band h-[20pt]"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 04 · CANVAS AND LAYOUT SETTINGS (COLLAPSIBLE)           -->
+      <!-- =============================================================== -->
+      <section class="collapsible-section border-t-[4px] border-black bg-white">
+        <div class="collapsible-header flex items-stretch justify-between cursor-pointer select-none">
+          <div class="relative z-10 flex items-start gap-2 px-2.5 py-2 flex-1 min-w-0">
+            <span class="collapsible-arrow font-ui-bold text-[20pt] leading-[24pt] inline-block transition-transform duration-150">↘</span>
+            <span class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black">
+              Canvas and<br/>Layout Settings
+            </span>
+          </div>
+        </div>
+
+        <div class="collapsible-body hidden px-2.5 py-3 border-t border-black bg-white space-y-3">
+          <!-- Canvas Sizing Mode -->
+          <div class="space-y-1.5">
+            <span class="block font-ui-bold text-[12pt] leading-[12pt]">Canvas Format</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnCanvasSizeAuto" type="button"
+                class="ui-btn-flat is-active py-1.5 px-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+                FIT TO TEXT
+              </button>
+              <button id="btnCanvasSizeCustom" type="button"
+                class="ui-btn-flat py-1.5 px-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+                PAGE (MM)
+              </button>
+            </div>
+
+            <!-- Specific Page Dimensions Inputs (Width & Height in mm) -->
+            <div id="customCanvasSizeBox" class="hidden pt-2 space-y-2">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                  <label for="numCanvasWidthMm" class="font-ui-bold text-[12pt] leading-[12pt]">Width</label>
+                  <div class="flex items-center gap-0.5">
+                    <input id="numCanvasWidthMm" type="number" min="10" max="10000" step="1" value="210"
+                      class="ui-val-box" />
+                    <span class="ui-unit-box">mm</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-1">
+                  <label for="numCanvasHeightMm" class="font-ui-bold text-[12pt] leading-[12pt]">Height</label>
+                  <div class="flex items-center gap-0.5">
+                    <input id="numCanvasHeightMm" type="number" min="10" max="10000" step="1" value="297"
+                      class="ui-val-box" />
+                    <span class="ui-unit-box">mm</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1">
+                  <button type="button" data-page-w="210" data-page-h="297" class="page-preset-btn ui-btn-flat px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold">A4</button>
+                  <button type="button" data-page-w="297" data-page-h="420" class="page-preset-btn ui-btn-flat px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold">A3</button>
+                  <button type="button" data-page-w="500" data-page-h="700" class="page-preset-btn ui-btn-flat px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold">500×700</button>
+                </div>
+                <button id="btnSwapPageDims" type="button" class="ui-btn-flat px-1.5 py-0.5 text-[12pt] leading-[12pt] uppercase">
+                  ⇄ ROTATE
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Margins -->
+          <div class="pt-2 border-t border-black space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-ui-bold text-[12pt] leading-[12pt]">Margins</span>
+              <button id="btnLinkMargins" type="button" class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+                LINKED: OFF
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="numMarginLeft" class="font-ui-bold text-[12pt] leading-[12pt]">Left</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numMarginLeft" type="number" min="0" max="400" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitMarginLeft" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="numMarginRight" class="font-ui-bold text-[12pt] leading-[12pt]">Right</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numMarginRight" type="number" min="0" max="400" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitMarginRight" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="numMarginTop" class="font-ui-bold text-[12pt] leading-[12pt]">Top</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numMarginTop" type="number" min="0" max="400" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitMarginTop" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-0.5">
+                <label for="numMarginBottom" class="font-ui-bold text-[12pt] leading-[12pt]">Bottom</label>
+                <div class="flex items-center gap-0.5">
+                  <input id="numMarginBottom" type="number" min="0" max="400" step="1" value="0"
+                    class="ui-val-box" />
+                  <select id="unitMarginBottom" class="ui-unit-box">
+                    <option value="px" selected>px</option>
+                    <option value="mm">mm</option>
+                    <option value="pt">pt</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tick-band h-[20pt]"></div>
+        <div class="border-b-[4px] border-black"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- EXPORT FILES HEADER & BUTTONS ROW                               -->
+      <!-- =============================================================== -->
+      <div class="px-2.5 pt-2 pb-3 mt-auto">
+        <div class="flex items-start gap-2 pb-2.5">
+          <span class="font-ui-bold text-[20pt] leading-[24pt] inline-block text-black">↓</span>
+          <span class="font-ui-bold text-[24pt] leading-[24pt] tracking-[-0.025em] text-black">
+            Export Files
+          </span>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button id="btnExportPng" type="button"
+            class="ui-btn-primary py-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+            PNG
+          </button>
+          <button id="btnExportSvg" type="button"
+            class="ui-btn-flat py-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+            SVG
+          </button>
+          <button id="btnExportMp4" type="button"
+            class="ui-btn-flat py-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+            <span id="lblExportMp4">MP4</span>
+          </button>
+          <button id="btnExportOtf" type="button"
+            class="ui-btn-flat py-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+            OTF
+          </button>
+          <button id="btnExportZip" type="button" title="Scarica cartella progetto (index.html + style.css + app.js + fonts/)"
+            class="ui-btn-flat py-1.5 text-[12pt] leading-[12pt] uppercase text-center">
+            ZIP
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM-LEFT BLACK SQUARE: ZENITHAL / LATERAL PLAN (PURE BLACK BG)   -->
+    <!-- =================================================================== -->
+    <div class="flex-shrink-0 bg-white">
+      <!-- Vertical-Tick Hatching Band above the Bottom-Left Black Square -->
+      <div class="tick-band h-[20pt]"></div>
+
+      <!-- Pure #000000 Black Box matching UI.svg bottom-left -->
+      <div id="zenithContainer" class="w-full h-[142px] md:h-[154px] bg-black relative overflow-hidden cursor-ew-resize">
+        <!-- Minimal White/Grey Overlay Station Controls -->
+        <div class="absolute top-1.5 left-2 right-2 z-10 flex items-center justify-between pointer-events-none">
+          <span id="lblPlanTitle" class="font-ui-bold text-[12pt] leading-[12pt] tracking-wider text-neutral-400">
+            Zenithal Plan · A B C
+          </span>
+          <div class="flex items-center gap-1 pointer-events-auto">
+            <button type="button" data-station="-1" class="station-btn px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-[#262626] text-white">A</button>
+            <button type="button" data-station="0" class="station-btn px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-white text-black">B</button>
+            <button type="button" data-station="1" class="station-btn px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-[#262626] text-white">C</button>
+          </div>
+        </div>
+
+        <!-- Zenithal / Lateral Schematic SVG rendered in Crisp White on Black -->
+        <svg id="zenithSvg" class="w-full h-full block" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet"></svg>
+
+        <!-- Bottom Telemetry inside Black Square -->
+        <div class="absolute bottom-1 left-2 right-2 z-10 flex items-center justify-between pointer-events-none font-ui-bold text-[12pt] leading-[12pt] text-neutral-400">
+          <span id="lblPlanHint">Drag</span>
+          <span id="zenithReadout" class="text-white">Center B · 0.0°</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- External Scrollbar Positioned Outside the Left Column -->
+    <div id="leftExternalScrollbar" class="hidden absolute right-0 md:right-auto md:left-full z-30 select-none cursor-ns-resize">
+      <div id="leftExternalScrollbarThumb" class="absolute left-0 top-0"></div>
+    </div>
+
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT COLUMN: BLACK CANVAS STAGE (TOP) + WHITE TIMELINE DOCK (BOTTOM) -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 min-w-0 h-[52dvh] md:h-full flex flex-col overflow-hidden bg-white">
+
+    <!-- Top Black Canvas Stage -->
+    <main id="canvasViewport" class="flex-1 min-h-0 w-full relative drafting-stage bg-black flex items-center justify-center p-4 md:p-8 overflow-hidden cursor-ew-resize">
+
+      <!-- Top-Left Reset Button on Canvas Background -->
+      <div class="absolute top-3 left-3.5 z-10 flex items-center">
+        <button id="btnResetAll" type="button"
+          class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase border border-transparent hover:border-white">
+          RESET
+        </button>
+      </div>
+
+      <!-- Top-Right Canvas Dimensions Badge -->
+      <div class="absolute top-3 right-3.5 z-10 pointer-events-none flex items-center gap-1.5">
+        <span id="badgeCanvasPx" class="px-2 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-white text-black">
+          0 × 0 PX
+        </span>
+        <span id="badgeCanvasMm" class="px-2 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-[#cccccc] text-black">
+          0.0 × 0.0 MM
+        </span>
+      </div>
+
+      <!-- Live Lenticular Canvas -->
+      <div id="canvasFrame" class="relative flex items-center justify-center bg-white">
+        <canvas id="mainCanvas" class="block"></canvas>
+      </div>
+
+      <!-- Non-Blocking Notification Toast -->
+      <div id="toastBanner" class="opacity-0 translate-y-2 pointer-events-none fixed bottom-40 right-5 z-50 px-3 py-1.5 text-[12pt] leading-[12pt] font-ui-bold uppercase bg-white text-black border border-black">
+        Export completed
+      </div>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM-RIGHT WHITE TIMELINE DOCK (Aligned with Bottom-Left Square)  -->
+    <!-- =================================================================== -->
+    <footer id="timelineDock" class="w-full h-[142px] md:h-[154px] flex-shrink-0 bg-white flex flex-col justify-between overflow-hidden">
+      <!-- Timeline Controls + Keyframe Tracks -->
+      <div class="px-3 pt-2 pb-1.5 flex-1 min-h-0 flex flex-col justify-between gap-1.5 bg-white">
+        <!-- Transport & Keyframe Buttons (Flat #cccccc / #000000 design) -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1">
+            <button id="btnTlPlay" type="button"
+              class="ui-btn-primary px-2.5 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              ▶ PLAY
+            </button>
+            <button id="btnTlStop" type="button" title="Start (0.00s)"
+              class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt]">
+              ⏮
+            </button>
+            <button id="btnTlLoop" type="button"
+              class="ui-btn-flat is-active px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              LOOP: ON
+            </button>
+            <button id="btnTlEasing" type="button"
+              class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              EASE
+            </button>
+            <div class="flex items-center gap-1 ml-1">
+              <span class="font-ui-bold text-[12pt] leading-[12pt] uppercase">DUR</span>
+              <div class="flex items-center gap-0.5">
+                <input id="numTlDuration" type="number" min="0.5" max="60" step="0.5" value="4"
+                  class="ui-val-box" />
+                <span class="ui-unit-box">s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <span id="lblTlTime" class="px-1.5 py-0.5 text-[12pt] leading-[12pt] font-ui-bold bg-[#cccccc] text-black">
+              0.00s / 4.00s
+            </span>
+            <button id="btnAddKfBoth" type="button"
+              class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              + KF
+            </button>
+            <button id="btnDelKf" type="button"
+              class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              − DEL
+            </button>
+            <button id="btnClearKf" type="button"
+              class="ui-btn-flat px-2 py-0.5 text-[12pt] leading-[12pt] uppercase">
+              CLEAR
+            </button>
+          </div>
+        </div>
+
+        <!-- Dual-Track Interactive Scrubber -->
+        <div id="timelineTrackBox" class="relative w-full flex-1 min-h-[56px] border border-black bg-white overflow-hidden cursor-ew-resize">
+          <!-- Centred 4px Vertical Tick Bars Layer (20pt standard, +10pt = 30pt at every second) -->
+          <div id="timelineTicksLayer" class="pointer-events-none absolute inset-y-0 left-[116px] right-3 z-0"></div>
+
+          <!-- Track 1: Perspective -->
+          <div id="trackLanePerspective" data-track="perspective" class="relative h-1/2 border-b border-black flex items-center px-2 z-10">
+            <span class="font-ui-bold text-[12pt] leading-[12pt] tracking-tight text-[#888888] pointer-events-none z-10 bg-white pr-1.5">
+              Perspective
+            </span>
+            <div id="kfLayerPerspective" class="absolute inset-y-0 left-[116px] right-3"></div>
+          </div>
+
+          <!-- Track 2: Accordion Unfold -->
+          <div id="trackLaneUnfold" data-track="unfold" class="relative h-1/2 flex items-center px-2 z-10">
+            <span class="font-ui-bold text-[12pt] leading-[12pt] tracking-tight text-[#888888] pointer-events-none z-10 bg-white pr-1.5">
+              Unfold
+            </span>
+            <div id="kfLayerUnfold" class="absolute inset-y-0 left-[116px] right-3"></div>
+          </div>
+
+          <!-- Vertical Playhead -->
+          <div class="pointer-events-none absolute inset-y-0 left-[116px] right-3 z-20">
+            <div id="tlPlayhead" class="absolute top-0 bottom-0 w-[1.5px] bg-black" style="left: 0%;">
+              <div class="w-2 h-2 bg-black -translate-x-[3.25px]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Signature Vertical-Tick Hatching Band (UI.svg bottom-right) -->
+      <div class="tick-band h-[20pt] flex-shrink-0"></div>
+    </footer>
+
+  </div>
+
+  <script id="appScript" src="./app.js"></script>
+</body>
+</html>
