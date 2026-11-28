@@ -1,36 +1,40 @@
-/* Caricamento font locali dalla sotto-cartella ./fonts/ */
+/* Font variabili dalla sotto-cartella ./fonts/ */
 @font-face {
   font-family: 'ABC Areal';
-  src: local('ABC Areal Regular'), local('ABC Areal'),
-       url('./fonts/ABCAreal-Regular.woff2') format('woff2'),
-       url('./fonts/ABCAreal-Regular.woff') format('woff'),
-       url('./fonts/ABCAreal-Regular.otf') format('opentype'),
-       url('./fonts/ABCAreal-Regular.ttf') format('truetype');
-  font-weight: 400;
+  src: url('./fonts/ABCArealVariable.ttf') format('truetype');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ABC Areal';
-  src: local('ABC Areal Medium'),
-       url('./fonts/ABCAreal-Medium.woff2') format('woff2'),
-       url('./fonts/ABCAreal-Medium.woff') format('woff'),
-       url('./fonts/ABCAreal-Medium.otf') format('opentype'),
-       url('./fonts/ABCAreal-Medium.ttf') format('truetype');
-  font-weight: 500;
+  font-family: 'ABC Gaisyr';
+  src: url('./fonts/ABCGaisyrSuperfamilyVariableTrial.ttf') format('truetype');
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ABC Areal';
-  src: local('ABC Areal Bold'),
-       url('./fonts/ABCAreal-Bold.woff2') format('woff2'),
-       url('./fonts/ABCAreal-Bold.woff') format('woff'),
-       url('./fonts/ABCAreal-Bold.otf') format('opentype'),
-       url('./fonts/ABCAreal-Bold.ttf') format('truetype');
-  font-weight: 700;
+  font-family: 'ABC Marist';
+  src: url('./fonts/ABCMaristVariableTrial.ttf') format('truetype');
+  font-weight: 350 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ABC Schengen';
+  src: url('./fonts/ABCSchengenVariableTrial.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ABC Schengen Line';
+  src: url('./fonts/ABCSchengenLineVariableTrial.ttf') format('truetype');
+  font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
 }
