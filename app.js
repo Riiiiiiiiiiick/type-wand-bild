@@ -1313,6 +1313,9 @@
           glyphSvg += `<text x="${gx}" y="${gy}"${rotAttr}>${escapeXml(g.char)}</text>`;
         }
 
+        // Il testo viene ripetuto in ogni striscia: Illustrator non legge <use href="...">
+        const textGroup = `<g fill="${escapeXml(state.inkColor)}" font-family="${fontFam}, sans-serif" font-size="${layout.fontSize}" font-weight="${state.fontWeight}">${glyphSvg}</g>`;
+
         let defs = '<defs>';
         let uses = '';
         for (let i = 0; i < projection.strips.length; i++) {
@@ -1326,7 +1329,7 @@
             const sx = pw / sw;
             const tx = p0 - s0 * sx;
             defs += `<clipPath id="${clipId}"><rect x="${p0.toFixed(2)}" y="0" width="${pw.toFixed(2)}" height="${h}" /></clipPath>`;
-            uses += `<g clip-path="url(#${clipId})"><g transform="translate(${tx.toFixed(3)} 0) scale(${sx.toFixed(5)} 1)"><use href="#masterTextGroup" /></g></g>`;
+            uses += `<g clip-path="url(#${clipId})"><g transform="translate(${tx.toFixed(3)} 0) scale(${sx.toFixed(5)} 1)">${textGroup}</g></g>`;
           } else {
             const p0 = originP + st.p0;
             const ph = Math.max(0.1, st.p1 - st.p0);
@@ -1335,10 +1338,10 @@
             const sy = ph / sh;
             const ty = p0 - s0 * sy;
             defs += `<clipPath id="${clipId}"><rect x="0" y="${p0.toFixed(2)}" width="${w}" height="${ph.toFixed(2)}" /></clipPath>`;
-            uses += `<g clip-path="url(#${clipId})"><g transform="translate(0 ${ty.toFixed(3)}) scale(1 ${sy.toFixed(5)})"><use href="#masterTextGroup" /></g></g>`;
+            uses += `<g clip-path="url(#${clipId})"><g transform="translate(0 ${ty.toFixed(3)}) scale(1 ${sy.toFixed(5)})">${textGroup}</g></g>`;
           }
         }
-        defs += `<g id="masterTextGroup" fill="${escapeXml(state.inkColor)}" font-family="${fontFam}, sans-serif" font-size="${layout.fontSize}" font-weight="${state.fontWeight}">${glyphSvg}</g></defs>`;
+        defs += '</defs>';
 
         let foldSvg = '';
         if (state.includeFoldsInExport) {
