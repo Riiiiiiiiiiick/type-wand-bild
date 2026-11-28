@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Type-Wand-Bild 「0.0.1」 — Karl Gerstner Lenticular Typography Tool</title>
+  <title>Type-Wand-Bild 「0.0.1」</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
@@ -67,7 +67,7 @@
           <!-- Perspective Slider (A <-> C) -->
           <div class="space-y-1.5 pt-2 border-t border-black">
             <div class="flex items-center justify-between gap-1">
-              <label id="lblPerspective" for="rngPerspective" class="font-ui-bold text-[12pt] leading-[12pt]">View Position (A ↔ C)</label>
+              <label id="lblPerspective" for="rngPerspective" class="font-ui-bold text-[12pt] leading-[12pt]">View Position</label>
               <div class="flex items-center gap-0.5">
                 <input id="numPerspective" type="number" step="0.5" value="0"
                   class="ui-val-box" />
@@ -85,13 +85,13 @@
           <!-- Accordion Unfold Slider -->
           <div class="space-y-1.5 pt-2 border-t border-black">
             <div class="flex items-center justify-between gap-1">
-              <label for="rngUnfold" class="font-ui-bold text-[12pt] leading-[12pt]">Accordion Unfold</label>
+              <label for="rngUnfold" class="font-ui-bold text-[12pt] leading-[12pt]">Unfold</label>
               <div class="flex items-center gap-0.5">
                 <input id="numUnfold" type="number" step="1" min="0" max="100" value="0"
                   class="ui-val-box" />
                 <select id="unitUnfold" class="ui-unit-box">
                   <option value="pct" selected>%</option>
-                  <option value="deg">°</option>
+                  <option value="deg">deg</option>
                   <option value="dec">dec</option>
                 </select>
               </div>
