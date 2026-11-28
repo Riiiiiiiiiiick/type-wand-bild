@@ -1,11 +1,12 @@
-CARTELLA FONT LOCALI (./fonts/)
-================================
+CARTELLA FONT (./fonts/)
+========================
 
-Inserisci qui i tuoi file font (.woff2, .woff, .otf, .ttf).
-Il file style.css e' gia' configurato per caricare automaticamente:
-  - ABCAreal-Regular.woff2 / .woff / .otf / .ttf (peso 400)
-  - ABCAreal-Medium.woff2  / .woff / .otf / .ttf (peso 500)
-  - ABCAreal-Bold.woff2    / .woff / .otf / .ttf (peso 700)
+File caricati da style.css:
+  - ABCArealVariable.ttf  (ABC Areal, pesi 400-700)
+  - ABCGaisyrSuperfamilyVariableTrial.ttf  (ABC Gaisyr, pesi 200-900)
+  - ABCMaristVariableTrial.ttf  (ABC Marist, pesi 350-900)
+  - ABCSchengenVariableTrial.ttf  (ABC Schengen, pesi 200-1000)
+  - ABCSchengenLineVariableTrial.ttf  (ABC Schengen Line, pesi 200-1000)
 
-Puoi anche caricare un altro font direttamente dall'interfaccia
-tramite il pulsante "+ LOAD FONT" nella sezione Typography.
+Non rinominare i file senza aggiornare style.css.
+Prima di pubblicarli online verifica la licenza: https://abcdinamo.com/licenses
